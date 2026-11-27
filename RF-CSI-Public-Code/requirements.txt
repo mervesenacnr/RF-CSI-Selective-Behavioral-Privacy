@@ -1,8 +1,0 @@
-numpy>=2.5.5
-scipy>=1.18.1
-pandas>=3.1.1
-scikit-learn>=1.9.1
-matplotlib>=3.11.2
-joblib>=1.6.0
-# Install PyTorch matching your CUDA toolkit (developed and tested with torch==2.9.1+cu126 on GTX 1650 Ti 4 GB)
-torch>=2.9.1
