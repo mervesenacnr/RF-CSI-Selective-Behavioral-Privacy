@@ -54,7 +54,7 @@ These exploratory experiments use encoder seed 42 and one stochastic realization
 | Location | Contents |
 |---|---|
 | [src/optimization](src/optimization/) | CSI preprocessing, feature extraction, model architectures and training code |
-| `review_gate_*.py` | Candidate-scene grouping, nested evaluation, independent attackers and statistical analysis |
+| [experiments](experiments/) | Candidate-scene grouping, nested evaluation, independent attackers and statistical analysis |
 | [evidence/2026-12-04](evidence/2026-12-04/) | Experimental results, confidence intervals, audit summaries and figures |
 | [docs/REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md) | Experimental environment, required inputs and execution steps |
 | [Previous experiments](docs/README_2026-11-27.md) | Earlier development experiments |

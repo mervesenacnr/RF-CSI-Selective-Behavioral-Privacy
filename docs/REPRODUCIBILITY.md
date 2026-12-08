@@ -1,4 +1,4 @@
-# Reproduction notes — 4 December 2026
+# Reproduction notes - 4 December 2026
 
 The numerical files under `evidence/2026-12-04/` archive aggregate findings and are not training inputs. A clean-room end-to-end replication has not been performed.
 
@@ -19,12 +19,12 @@ These are not included. Reconstruct prior artifacts under the dataset's access a
 
 Run from the repository root with an appropriate Python environment. The original workflow is not a portable installation guarantee.
 
-1. Generate candidate-scene grouping: `python review_gate_scene_protocol.py`; use `review_gate_tests.py` for integrity checks and the ExtraTrees/count-only scripts for baseline evidence.
+1. Generate candidate-scene grouping: `python experiments/review_gate_scene_protocol.py`; use `experiments/review_gate_tests.py` for integrity checks and the ExtraTrees/count-only scripts for baseline evidence.
 2. Original manifest SHA-256: `e931c1bdd455b7b7ad34797af03f0b721eef05f7daedc7ee7d882db69f8b499f`. Verify ordering, group membership and fold assignment; serialization differences can affect the hash.
-3. For each seed 42, 43, 44 and strength 0.0, 0.1, 0.3, 1.0 run `python review_gate_nested_train.py --seed 42 --lam 0.0 --outer-fold 0 1 2 3 4 5`, substituting seed and strength.
-4. Use `review_gate_nested_integrity.py`, `python review_gate_nested_aggregate.py --seed 42 --lam 0.0` and `python review_gate_nested_attack.py --seed 42 --lam 0.0 --attacker res_mlp_strong --surface oracle` for completed conditions.
-5. Run `python review_gate_nested_perturbations.py --control all --queries 1 16` for the seed-42 controls; `python review_gate_privacy_utility.py --strict --bootstrap 1000` for paired contrasts. `review_gate_three_seed_results.py` aggregates the seeds. The original PowerShell runner assumes an existing Windows virtual environment and prerequisites, and may rerun expensive trainings.
-6. Gradient-sign and evidence audits: `review_gate_grl_gradient_test.py`, `review_gate_claim_tiers.py` and associated audit scripts. The 10/10 internal checks are not independent reproduction or journal acceptance.
+3. For each seed 42, 43, 44 and strength 0.0, 0.1, 0.3, 1.0 run `python experiments/review_gate_nested_train.py --seed 42 --lam 0.0 --outer-fold 0 1 2 3 4 5`, substituting seed and strength.
+4. Use `experiments/review_gate_nested_integrity.py`, `python experiments/review_gate_nested_aggregate.py --seed 42 --lam 0.0` and `python experiments/review_gate_nested_attack.py --seed 42 --lam 0.0 --attacker res_mlp_strong --surface oracle` for completed conditions.
+5. Run `python experiments/review_gate_nested_perturbations.py --control all --queries 1 16` for the seed-42 controls; `python experiments/review_gate_privacy_utility.py --strict --bootstrap 1000` for paired contrasts. `experiments/review_gate_three_seed_results.py` aggregates the seeds. The Windows runner (`experiments/review_gate_full_grid.ps1`) assumes an existing Windows virtual environment and prerequisites, and may rerun expensive trainings.
+6. Gradient-sign and evidence audits: `experiments/review_gate_grl_gradient_test.py`, `experiments/review_gate_claim_tiers.py` and associated audit scripts. The 10/10 internal checks are not independent reproduction or journal acceptance.
 
 ## Evidence boundary
 
