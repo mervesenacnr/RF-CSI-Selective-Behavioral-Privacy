@@ -1,0 +1,31 @@
+{
+  "assumptions": "same underlying latent z on repeated queries; fresh independently sampled masks/noise per query; attacker can detect/normalize unmasked coordinates; no rate limit, no cryptographic protection",
+  "masking": {
+    "0.6": {
+      "k_to_recovered_fraction": {
+        "1": 0.4,
+        "2": 0.64,
+        "4": 0.8704000000000001,
+        "8": 0.98320384,
+        "16": 0.9997178890092544
+      }
+    },
+    "0.7": {
+      "k_to_recovered_fraction": {
+        "1": 0.30000000000000004,
+        "2": 0.51,
+        "4": 0.7599,
+        "8": 0.94235199,
+        "16": 0.9966767069430399
+      }
+    }
+  },
+  "gaussian_noise_sd_ratio": {
+    "1": 1.0,
+    "2": 0.7071067811865475,
+    "4": 0.5,
+    "8": 0.35355339059327373,
+    "16": 0.25
+  },
+  "interpretation": "Information exposure if requests are independently randomized, not attack AP, and not a formal privacy guarantee."
+}

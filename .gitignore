@@ -67,3 +67,7 @@ publish_staging/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Allow only curated aggregate evidence
+!evidence/2026-12-04/*.csv
+!evidence/2026-12-04/figures/*.png

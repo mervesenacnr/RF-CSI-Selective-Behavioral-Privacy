@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "all114_source_groups": true,
+    "57_conservative_pair_candidates": true,
+    "each_full_candidate_two_bands": true,
+    "development_sample_alignment_original_annotation": true,
+    "same_samples_as_old": true,
+    "old_manifest_crossfold_conflict_reproduced": true,
+    "scene_grouping_zero_cv_crossfold": true,
+    "original_grouping_zero_cv_crossfold": true,
+    "sixfold_exists": true,
+    "historical_fold2_not_reintroduced": true,
+    "only_two_independent_zero_scenes": true,
+    "activity_labels_are_binary": true,
+    "new_count_only_baseline_valid": true
+  },
+  "passed": 13,
+  "total": 13
+}

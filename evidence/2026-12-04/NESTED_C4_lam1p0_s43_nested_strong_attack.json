@@ -1,0 +1,21 @@
+{
+  "model": "NESTED_C4_lam1p0_s43",
+  "manifest_sha256": "e931c1bdd455b7b7ad34797af03f0b721eef05f7daedc7ee7d882db69f8b499f",
+  "results": [
+    {
+      "model": "NESTED_C4_lam1p0_s43",
+      "surface": "oracle",
+      "attacker": "res_mlp_strong",
+      "count_only_ap": 0.3348665096652426,
+      "count_plus_z_ap": 0.44207962126924116,
+      "incremental_ap": 0.10721311160399855,
+      "scene_cluster_delta_ci95": [
+        0.09878044302125681,
+        0.12590329903953934
+      ],
+      "n": 7128
+    }
+  ],
+  "protocol": "scene-candidate K6 with INNER separate model-selection groups and OUTER untouched evaluation scenes; aligned fold-specific representations and independent scene-group inner attacker validation",
+  "limitations": "No participant/session independent generalization; finite attacker family; prior C4 model architecture selected during exploratory research."
+}

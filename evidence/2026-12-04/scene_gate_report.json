@@ -1,0 +1,60 @@
+{
+  "original_annotation_groups": 114,
+  "candidate_scene_groups": 57,
+  "development_groups": 76,
+  "development_scene_candidate_groups": 50,
+  "crossfold_scene_candidate_conflicts_previous_manifest": 22,
+  "crossfold_scene_candidate_conflicts_new_manifest": 0,
+  "dev_count0_scenes": 2,
+  "fold_class_support": {
+    "0": {
+      "0": 198,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    },
+    "1": {
+      "0": 0,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    },
+    "2": {
+      "0": 0,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    },
+    "3": {
+      "0": 0,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    },
+    "4": {
+      "0": 198,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    },
+    "5": {
+      "0": 0,
+      "1": 396,
+      "2": 198,
+      "3": 198,
+      "4": 198,
+      "5": 198
+    }
+  },
+  "note": "Matching annotated scenario signatures within each environment identifies candidate cross-band scene groups; does not certify acquisition-time identity. Participant identifiers absent; Fold2 historical holdout excluded."
+}

@@ -1,0 +1,16 @@
+{
+  "type": "true_count_only",
+  "model": "ExtraTrees, 80 trees, same family as B4 signal positive control",
+  "macro_auprc": 0.3287216848257446,
+  "per_activity": {
+    "act_nothing": 0.3287216848257446,
+    "act_walk": 0.3287216848257446,
+    "act_rotation": 0.3287216848257446,
+    "act_jump": 0.3287216848257446,
+    "act_wave": 0.3287216848257446,
+    "act_lie_down": 0.3287216848257446,
+    "act_pick_up": 0.3287216848257446,
+    "act_sit_down": 0.3287216848257446,
+    "act_stand_up": 0.3287216848257446
+  }
+}

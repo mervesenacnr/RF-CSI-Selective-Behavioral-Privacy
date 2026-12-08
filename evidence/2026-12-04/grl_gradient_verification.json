@@ -1,0 +1,10 @@
+{
+  "gradient_sign_verified": true,
+  "lambda_schedule_monotonic_verified": true,
+  "lambda_grid": [
+    0.0,
+    0.1,
+    0.3,
+    1.0
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "model": "ExtraTrees/B4 fixed 100 trees, balanced, leaf=2, no per-fold hyperparameter tuning",
+  "n": 7524,
+  "macro_f1": 0.5090079067738914,
+  "mae": 0.7643540669856459,
+  "macro_f1_24g": 0.3926785100254171,
+  "macro_f1_5g": 0.5937176102391941,
+  "c0_recall_24g": 0.23737373737373738,
+  "c0_recall_5g": 0.9545454545454546,
+  "confusion": [
+    [
+      236,
+      128,
+      32,
+      0,
+      0,
+      0
+    ],
+    [
+      5,
+      1658,
+      275,
+      238,
+      126,
+      74
+    ],
+    [
+      0,
+      373,
+      552,
+      37,
+      164,
+      62
+    ],
+    [
+      0,
+      298,
+      18,
+      295,
+      377,
+      200
+    ],
+    [
+      0,
+      109,
+      34,
+      329,
+      409,
+      307
+    ],
+    [
+      0,
+      31,
+      12,
+      159,
+      305,
+      681
+    ]
+  ],
+  "per_class": {
+    "0": {
+      "precision": 0.979253112033195,
+      "recall": 0.5959595959595959,
+      "f1-score": 0.7409733124018838,
+      "support": 396.0
+    },
+    "1": {
+      "precision": 0.6384289564882557,
+      "recall": 0.6978114478114478,
+      "f1-score": 0.6668007239091092,
+      "support": 2376.0
+    },
+    "2": {
+      "precision": 0.5980498374864572,
+      "recall": 0.46464646464646464,
+      "f1-score": 0.5229748934154429,
+      "support": 1188.0
+    },
+    "3": {
+      "precision": 0.27882797731569,
+      "recall": 0.24831649831649832,
+      "f1-score": 0.26268922528940336,
+      "support": 1188.0
+    },
+    "4": {
+      "precision": 0.2961622013034033,
+      "recall": 0.3442760942760943,
+      "f1-score": 0.31841183339820944,
+      "support": 1188.0
+    },
+    "5": {
+      "precision": 0.5143504531722054,
+      "recall": 0.5732323232323232,
+      "f1-score": 0.5421974522292994,
+      "support": 1188.0
+    },
+    "accuracy": 0.509170653907496,
+    "macro avg": {
+      "precision": 0.5508454229665344,
+      "recall": 0.4873737373737373,
+      "f1-score": 0.5090079067738914,
+      "support": 7524.0
+    },
+    "weighted avg": {
+      "precision": 0.5195788557261052,
+      "recall": 0.509170653907496,
+      "f1-score": 0.509505150992295,
+      "support": 7524.0
+    }
+  },
+  "limitations": "Development estimates only. Two candidate empty-scene groups. Feature provenance requires original deterministic B4 pipeline audit."
+}

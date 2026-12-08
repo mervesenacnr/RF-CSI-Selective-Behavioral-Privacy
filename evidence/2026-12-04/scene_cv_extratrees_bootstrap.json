@@ -1,0 +1,13 @@
+{
+  "n_scene_candidates": 50,
+  "n_replicates": 1000,
+  "fixed6_macro_f1_95ci": [
+    0.34133805390289385,
+    0.57163206993144
+  ],
+  "mae_95ci": [
+    0.6277443736950779,
+    0.9152215989003963
+  ],
+  "limitation": "Resampling groups by conservative scene-candidate ID; NOT independent participant or session bootstrap. Under only two independent empty-scene candidates, class0 uncertainty is necessarily large."
+}

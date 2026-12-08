@@ -1,0 +1,232 @@
+{
+  "base_model": "NESTED_C4_lam0p0_s42",
+  "seed": 20261204,
+  "manifest_sha256": "e931c1bdd455b7b7ad34797af03f0b721eef05f7daedc7ee7d882db69f8b499f",
+  "results": [
+    {
+      "method": "mask",
+      "strength": 0.6,
+      "query_count": 1,
+      "attacker": "res_mlp_strong",
+      "true_count_ap": 0.3348665096652426,
+      "true_count_plus_perturbed_z_ap": 0.34409555891497734,
+      "incremental_ap": 0.009229049249734722,
+      "scene_bootstrap_delta_ci95": [
+        0.004276299912323203,
+        0.020880678894862725
+      ],
+      "macro_f1_count_head_on_perturbed_z": 0.4611497636592756,
+      "mae_count_head_on_perturbed_z": 0.9304891015417331,
+      "mean_recovered_fraction": 0.3998600312333865,
+      "mean_cosine_with_clean": 0.6196067233880361,
+      "fold_details": [
+        {
+          "fold": 0,
+          "recovered_fraction": 0.3995734482987772,
+          "cosine": 0.6211209893226624,
+          "mse": 0.4286164343357086
+        },
+        {
+          "fold": 1,
+          "recovered_fraction": 0.4003106725146199,
+          "cosine": 0.6188316941261292,
+          "mse": 0.39367201924324036
+        },
+        {
+          "fold": 2,
+          "recovered_fraction": 0.39991194843168526,
+          "cosine": 0.6193199753761292,
+          "mse": 0.44272714853286743
+        },
+        {
+          "fold": 3,
+          "recovered_fraction": 0.3991892610313663,
+          "cosine": 0.6185108423233032,
+          "mse": 0.40306520462036133
+        },
+        {
+          "fold": 4,
+          "recovered_fraction": 0.39937408625730997,
+          "cosine": 0.6199376583099365,
+          "mse": 0.4212358295917511
+        },
+        {
+          "fold": 5,
+          "recovered_fraction": 0.40080077086656035,
+          "cosine": 0.6199191808700562,
+          "mse": 0.42679792642593384
+        }
+      ],
+      "limitations": "One stochastic realization per run, PAIRED candidate scenes not independent participants, K16 assumes repeated access to same representation and fresh randomness."
+    },
+    {
+      "method": "mask",
+      "strength": 0.6,
+      "query_count": 16,
+      "attacker": "res_mlp_strong",
+      "true_count_ap": 0.3348665096652426,
+      "true_count_plus_perturbed_z_ap": 0.42597253042297445,
+      "incremental_ap": 0.09110602075773183,
+      "scene_bootstrap_delta_ci95": [
+        0.0798657827476498,
+        0.11239751087426479
+      ],
+      "macro_f1_count_head_on_perturbed_z": 0.4706281405920334,
+      "mae_count_head_on_perturbed_z": 0.9016480595427964,
+      "mean_recovered_fraction": 0.999719993243842,
+      "mean_cosine_with_clean": 0.9998586773872375,
+      "fold_details": [
+        {
+          "fold": 0,
+          "recovered_fraction": 0.9996947268740032,
+          "cosine": 0.9997985363006592,
+          "mse": 0.00028116375324316323
+        },
+        {
+          "fold": 1,
+          "recovered_fraction": 0.9996968035619351,
+          "cosine": 0.999869167804718,
+          "mse": 0.00017041007231455296
+        },
+        {
+          "fold": 2,
+          "recovered_fraction": 0.9997175704412546,
+          "cosine": 0.9998540878295898,
+          "mse": 0.0002107333712046966
+        },
+        {
+          "fold": 3,
+          "recovered_fraction": 0.9997383373205742,
+          "cosine": 0.9998740553855896,
+          "mse": 0.000164114375365898
+        },
+        {
+          "fold": 4,
+          "recovered_fraction": 0.9997300305688464,
+          "cosine": 0.9998993873596191,
+          "mse": 0.00013759825378656387
+        },
+        {
+          "fold": 5,
+          "recovered_fraction": 0.9997424906964381,
+          "cosine": 0.9998568296432495,
+          "mse": 0.0001957949425559491
+        }
+      ],
+      "limitations": "One stochastic realization per run, PAIRED candidate scenes not independent participants, K16 assumes repeated access to same representation and fresh randomness."
+    },
+    {
+      "method": "gaussian",
+      "strength": 1.5,
+      "query_count": 1,
+      "attacker": "res_mlp_strong",
+      "true_count_ap": 0.3348665096652426,
+      "true_count_plus_perturbed_z_ap": 0.34348297543070266,
+      "incremental_ap": 0.008616465765460046,
+      "scene_bootstrap_delta_ci95": [
+        0.0037035172641618347,
+        0.020230219839245143
+      ],
+      "macro_f1_count_head_on_perturbed_z": 0.4582641649846553,
+      "mae_count_head_on_perturbed_z": 0.9282296650717703,
+      "mean_recovered_fraction": 1.0,
+      "mean_cosine_with_clean": 0.6056439479192098,
+      "fold_details": [
+        {
+          "fold": 0,
+          "recovered_fraction": 1.0,
+          "cosine": 0.5896186828613281,
+          "mse": 1.331045389175415
+        },
+        {
+          "fold": 1,
+          "recovered_fraction": 1.0,
+          "cosine": 0.6375368237495422,
+          "mse": 0.9577099084854126
+        },
+        {
+          "fold": 2,
+          "recovered_fraction": 1.0,
+          "cosine": 0.5884577631950378,
+          "mse": 1.3948804140090942
+        },
+        {
+          "fold": 3,
+          "recovered_fraction": 1.0,
+          "cosine": 0.6133102178573608,
+          "mse": 1.114370584487915
+        },
+        {
+          "fold": 4,
+          "recovered_fraction": 1.0,
+          "cosine": 0.6153695583343506,
+          "mse": 1.15142822265625
+        },
+        {
+          "fold": 5,
+          "recovered_fraction": 1.0,
+          "cosine": 0.5895706415176392,
+          "mse": 1.334509253501892
+        }
+      ],
+      "limitations": "One stochastic realization per run, PAIRED candidate scenes not independent participants, K16 assumes repeated access to same representation and fresh randomness."
+    },
+    {
+      "method": "gaussian",
+      "strength": 1.5,
+      "query_count": 16,
+      "attacker": "res_mlp_strong",
+      "true_count_ap": 0.3348665096652426,
+      "true_count_plus_perturbed_z_ap": 0.3782958771704663,
+      "incremental_ap": 0.04342936750522369,
+      "scene_bootstrap_delta_ci95": [
+        0.03544112550237863,
+        0.060789713192034335
+      ],
+      "macro_f1_count_head_on_perturbed_z": 0.47000866383283196,
+      "mae_count_head_on_perturbed_z": 0.9074960127591707,
+      "mean_recovered_fraction": 1.0,
+      "mean_cosine_with_clean": 0.9504907627900442,
+      "fold_details": [
+        {
+          "fold": 0,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9468407034873962,
+          "mse": 0.08276057243347168
+        },
+        {
+          "fold": 1,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9582552909851074,
+          "mse": 0.05989386513829231
+        },
+        {
+          "fold": 2,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9459918737411499,
+          "mse": 0.08699855953454971
+        },
+        {
+          "fold": 3,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9522413611412048,
+          "mse": 0.06983701884746552
+        },
+        {
+          "fold": 4,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9531087279319763,
+          "mse": 0.07181798666715622
+        },
+        {
+          "fold": 5,
+          "recovered_fraction": 1.0,
+          "cosine": 0.9465066194534302,
+          "mse": 0.08340208977460861
+        }
+      ],
+      "limitations": "One stochastic realization per run, PAIRED candidate scenes not independent participants, K16 assumes repeated access to same representation and fresh randomness."
+    }
+  ],
+  "limitation": "Count utility reported from applying the unmodified count head to perturbed z; deployment can instead count locally on unperturbed z before releasing a perturbed representation."
+}

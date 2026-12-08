@@ -1,0 +1,13 @@
+{
+  "model_family": "matched multi-output ExtraTrees, 80 trees; true count only vs B4 signal only",
+  "n_occupied": 7128,
+  "n_candidate_scene_clusters": 48,
+  "count_only_ap": 0.3287216848257446,
+  "b4_signal_ap": 0.6183458067469565,
+  "positive_control_delta_ap": 0.2896241219212119,
+  "scene_cluster_bootstrap_95ci": [
+    0.26844807948953264,
+    0.31830446724275707
+  ],
+  "note": "Both attackers use the same model family, frozen 6fold scene-candidate grouped validation. This is a strong signal-feature positive control, not a GRL result or participant-independent guarantee."
+}

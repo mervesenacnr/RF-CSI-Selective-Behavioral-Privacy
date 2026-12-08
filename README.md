@@ -1,72 +1,60 @@
 # RF-CSI Selective Behavioral Privacy
 
-**Exploratory research code** for WiMANS Wi-Fi Channel State Information (CSI) occupancy estimation and selective behavioral-privacy analysis.
+**Research snapshot — completed 4 December 2026; repository updated 8 December 2026.**
 
-> **Research status (27 November 2026):** The study is in progress. Occupancy results below are development-set cross-validation results, **not external generalization claims**. Selective behavioral privacy has **not** yet been demonstrated. The initial 4B privacy attacker / GRL diagnostic script has not been run.
+A controlled study of behavioral information recoverability in Wi-Fi CSI occupancy sensing and the tested gradient reversal learning (GRL) configurations. The [27 November exploratory snapshot](docs/README_2026-11-27.md) is retained for historical transparency; its estimates must not be mixed with the corrected protocol.
 
-## Research questions
+## Research question
 
-1. Can CSI representations preserve the occupancy count (six classes: 0–5 people) while making the nine annotated human activities less recoverable beyond the disclosed count?
-2. How do filtering, feature extraction, grouped train/validation splits and neural architecture affect generalization to unseen groups?
-3. Do purported privacy benefits survive *independently retrained* linear and nonlinear activity attackers at comparable count utility?
+Can occupancy-oriented representations retain information needed for people counting while reducing additional activity recoverability beyond the disclosed occupancy count? We compare true-count-only with count-plus-latent inputs using independently trained residual-MLP activity attackers, under a specified oracle-count disclosure threat model.
 
-The nine activities are **multilabel presence** targets for occupied scenes, not nine mutually exclusive scene classes. A count-only attacker is an essential reference for conditional leakage.
+## Final experimental protocol
 
-## Data, groups and evaluation limitations
+- WiMANS: 11,286 recordings, six participants, three environments, 2.4/5 GHz, count labels 0–5 and nine multilabel activity-presence targets.
+- Development subset: 7,524 recordings, 50 conservative candidate scenes, 7,128 occupied recordings for activity evaluation.
+- Earlier partition: 22 candidate-scene overlaps; corrected six-fold partition: zero. Candidate scenes are proxies, not verified recording sessions.
+- Fixed four-branch C4 encoder, 64-dimensional latent, 583,511 base-model parameters; separate scene-disjoint inner validation for model selection.
+- Four maximum GRL strengths (0, 0.1, 0.3, 1.0), seeds 42–44, six outer folds: **72 completed encoder trainings** and **12 completed independent attacker conditions**, each using matched six-fold probes.
+- Paired candidate-scene-clustered bootstrap intervals (1,000 draws); sample SD across three seeds is not a population-level CI.
 
-- **WiMANS:** 11,286 recordings, 114 provided group identifiers (99 recordings per group), three environments, two frequency bands (2.4 and 5 GHz), 0–5 occupants, 9 antenna pairs × 30 subcarriers.
-- **New optimization experiments:** 76 groups / 7,524 recordings in original Folds 0 and 1. Original Fold 2 (38 groups / 3,762 recordings) was excluded from these new training and validation experiments.
-- **Historical disclosure:** Original Fold 2 **was inspected during earlier exploratory pilot work**. It must **not** be described as an untouched, never-seen independent holdout. Independent rooms, sessions and/or hardware are needed for stronger publication-level generalization claims.
-- Provided group IDs do **not** establish independence by participant, acquisition session or calendar day.
-- Only four zero-occupancy groups occur in the 76-group development pool; cross-environment/band extrapolation for empty rooms is particularly uncertain.
-- **No raw datasets, processed CSI arrays, model checkpoints, notebook outputs or secrets are included** in this repository.
+## Results
 
-Prediction models are designed to consume CSI-derived signal features, not group IDs, Wi-Fi band, room names or acquisition metadata as shortcut inputs.
+| GRL maximum | Count macro-F1 (mean ± SD) | Count MAE | Activity macro-AP (mean ± SD) | Additional AP |
+|---|---:|---:|---:|---:|
+| 0 | 0.4437 ± 0.0255 | 0.9922 | 0.4313 ± 0.0062 | +0.0964 |
+| 0.1 | 0.4474 ± 0.0185 | 1.0196 | 0.4324 ± 0.0056 | +0.0975 |
+| 0.3 | 0.4491 ± 0.0140 | 1.0132 | 0.4312 ± 0.0032 | +0.0964 |
+| 1.0 | 0.4470 ± 0.0172 | 0.9892 | 0.4399 ± 0.0052 | +0.1050 |
 
-## Experiments and selected development results
+Count-only residual-MLP reference: **0.3349** macro-AP (termed macro-AUPRC in the study). No tested nonzero GRL setting consistently reduces recoverability. All nine paired GRL contrast intervals include zero; increased leakage at strength 1.0 is not statistically established. This is a controlled negative finding, not a claim of inherent GRL failure or formal privacy.
 
-The principal occupancy metric is **pooled out-of-fold fixed-six-class macro-F1**. Fold-wise macro-F1 averages are different quantities and must not be compared as equivalent scores.
+The B4 ExtraTrees occupancy reference achieves F1 0.5090 and MAE 0.7644. C4 is not an improved occupancy baseline. The separate ExtraTrees positive control yields activity AP 0.6183 from engineered B4 features versus 0.3287 from count only (increment +0.2896). Do not treat distinct attacker families as interchangeable.
 
-| Experiment | Method / result | Status |
-|---|---|---|
-| 1–3B | Anti-aliased CSI, static-DC removal, dynamic/statistical/spectral features, Hampel filtering, Savitzky–Golay smoothing and segment statistics | Completed |
-| 2–3B, 4-fold | A2 pooled F1 **0.4729**, MAE **0.8113**; B4 pooled F1 **0.4754**, MAE **0.7978** | Completed |
-| 4A, K=4..10 | B4 K=6: F1 **0.4961**, MAE **0.7531**; B4 K=7: highest observed F1 **0.5091**, MAE **0.7729** | Completed exploratory sweep |
-| 4B, C1–C4, six-fold seed 42 | C1 **0.5024**, C2 **0.5173**, C3 **0.5101**, C4 **0.5197** pooled F1 | Completed |
-| 4B, quality-gated C4 | Pooled F1 **0.5244**, MAE **0.7831** (seed 42, six-fold) | Completed |
-| 4B, C4 three-seed study | Pooled F1 mean **0.5187 ± 0.0139** (seeds 42–44) | Completed |
-| 4B, 2.4 GHz ablations | Hierarchical head pilot completed; additional ablations remain unfinished | Partial |
-| 4B, activity attackers and GRL | Independently retrained nine-activity probes and GRL pilot | Script prepared, **not executed** |
+### Repeated releases (exploratory, encoder seed 42)
 
-### How the CV protocol was selected
+| Release | Queries | Activity macro-AP | Additional AP | Count macro-F1 |
+|---|---:|---:|---:|---:|
+| Clean | — | 0.4242 | +0.0893 | 0.4706 |
+| 60% mask | 1 | 0.3441 | +0.0092 | 0.4611 |
+| 60% mask | 16 | 0.4260 | +0.0911 | 0.4706 |
+| Gaussian, 1.5 training SD | 1 | 0.3435 | +0.0086 | 0.4583 |
+| Gaussian, 1.5 training SD | 16 | 0.3783 | +0.0434 | 0.4700 |
 
-The development group-stratified sweep evaluated K=4 through K=10. **Seven-fold produced the highest exploratory F1**, but the paired group-bootstrap interval for its gain over six-fold included zero, and its count MAE / unseen-domain-cell performance did not establish superiority. **Six-fold was then selected and frozen for the subsequent neural comparison**, favoring MAE, domain coverage and computational feasibility, with four-fold retained for historical comparison. It was **not** fixed before the ExtraTrees sweep, and its development results remain subject to model-selection bias.
+One encoder seed and one stochastic realization per setting. Available intervals compare each condition against count-only, not K=1 against K=16. No differential privacy claim.
 
-### Behavioral privacy caveat
+![Independent attacker performance](evidence/2026-12-04/figures/fig_nested_c4_strong_leakage.png)
 
-An earlier λ=0 versus GRL λ=0.1 pilot, Gaussian-noise and masking controls and independently trained probes **did not establish a behavioral privacy improvement**. The newer 4B branch-level attackers and progressive-GRL experiments are pending. A low training-time adversary score is **not evidence of privacy**; any claim must be evaluated against independently retrained count-conditioned attackers and utility-matched controls.
+![Privacy–utility analysis](evidence/2026-12-04/figures/fig_nested_grl_privacy_utility.png)
 
-## Hardware and software
+## Code and evidence
 
-Development machine: Windows laptop, NVIDIA GTX 1650 Ti **4 GB VRAM**, **16 GB system RAM**, PyTorch with CUDA. The 4B encoder used FP32 during training after FP16 dilated Conv1d numerical instability was observed.
+- `src/optimization/`: preprocessing, occupancy baselines, C4 architecture, independent attackers and exploratory experiments.
+- `review_gate_*.py`: candidate-scene protocol, nested training, aggregation, independent attacks, perturbation, statistical and integrity audits. Some scripts concern historical exploratory analyses; the nested workflow is the final comparison.
+- [Final aggregate evidence](evidence/2026-12-04/): summary CSVs, 12 attacker-condition reports, bootstrap results, aggregate audits and figures.
+- [Reproduction notes](docs/REPRODUCIBILITY.md): prerequisites, environment and final execution sequence.
 
-Consult `requirements.txt` for core Python dependencies. Use a version of PyTorch compatible with your actual CPU/CUDA/MPS environment.
+## Scope and availability
 
-## Code organization
+All six participants recur across training and validation; acquisition-session identities remain unverified, and only two candidate empty-room scenes exist in the development subset. Architecture/protocol selection followed exploratory work. Historical Fold 2 was previously inspected and is not an untouched test set. AP increments measure predictive recoverability, not conditional mutual information. No participant-, architecture- or dataset-independent generalization or formal privacy guarantee is established. The planned expanded five-seed, multi-architecture study has not been run as part of these results.
 
-Core research scripts are under `src/optimization/`:
-
-- `aa_features.py`, `indicon_denoising.py`, `metrics_canonical.py`: signal processing and evaluation utilities
-- `run_exp1_aa_ablation.py`, `run_exp2_grouped_cv.py`, `exp3a_diagnostics_and_ablation.py`, `run_exp3b_indicon_ablation.py`: baseline/ablation experiments
-- `run_train_size_audit.py`, `run_exp4a_extended_scaling.py`, `run_exp4a_final_k_sweep.py`: grouped CV and training-size analyses
-- `exp4b_data.py`, `exp4b_models.py`, `run_exp4b_phase1_to_3.py`, `run_exp4b_phase4_24g.py`, `run_exp4b_phase5_privacy.py`: neural representation learning and pending privacy analyses
-
-## Reproduction boundary
-
-This is a **source-code snapshot, not a turnkey reproduction package**. The scripts depend on externally downloaded WiMANS data and on intermediate preflight caches / grouped-split manifests from earlier pipeline stages; these intermediate artifacts are intentionally excluded. Several scripts use project-relative paths under `data/` and `results/`. Reconstruct and verify the prerequisite artifacts before attempting the downstream experiments. The public README is not a substitute for a fully documented dataset-access and preprocessing recipe.
-
-Never load checkpoints supplied by untrusted parties with `torch.load(..., weights_only=False)`; several internal scripts assume locally generated, trusted checkpoints.
-
-## License and usage
-
-No open-source license has yet been selected or granted for this research code. Public visibility alone does not grant reuse permission. Dataset licenses and attribution must be checked separately.
+WiMANS must be obtained under its original access/use terms. This repository is a **source snapshot with aggregate evidence**, not an independently reproduced turnkey package. No raw recordings, processed arrays, row-level manifests, sample predictions, checkpoints, or personal/review documents are distributed here. An identifiable public repository is not a double-blind review package. No open-source license has been selected or granted; public visibility alone does not grant reuse permission.
